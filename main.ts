@@ -19,4 +19,5 @@ if (line.includes("\n") || line.trim() !== line) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
-console.log(line);
+// Report the size too: on an exact rate tie, fewer bytes place first.
+console.log(`${line} (${Buffer.byteLength(line, "utf8")} bytes)`);
